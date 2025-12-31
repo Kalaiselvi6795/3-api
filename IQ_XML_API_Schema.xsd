@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 sp1 (http://www.altova.com) by End User (free.org) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="IQ_API">
+		<xs:annotation>
+			<xs:documentation>Root Element for Request via API DLL Interface</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="IQ_API_Request_Stock" type="TIQ_API_Request_Stock"/>
+				<xs:element name="IQ_API_Submit_Stock" type="TIQ_API_Submit_Stock"/>
+				<xs:element name="IQ_API_Request_Debtor" type="TIQ_API_Request_Debtor"/>
+				<xs:element name="IQ_API_Submit_Debtor" type="TIQ_API_Submit_Debtor"/>
+				<xs:element name="IQ_API_Request_Sales_Order" type="TIQ_API_Request_Sales_Order"/>
+				<xs:element name="IQ_API_Submit_Sales_Order" type="TIQ_API_Submit_Sales_Order"/>
+				<xs:element name="IQ_API_Request_Invoice" type="TIQ_API_Request_Invoice"/>
+				<xs:element name="IQ_API_Submit_Invoice" type="TIQ_API_Submit_Invoice"/>
+				<xs:element name="IQ_API_Request_Debtor_Journal" type="TIQ_API_Request_Debtor_Journal"/>
+				<xs:element name="IQ_API_Submit_Debtor_Journal" type="TIQ_API_Submit_Debtor_Journal"/>
+				<xs:element name="IQ_API_Request_Creditor_Journal" type="TIQ_API_Request_Creditor_Journal"/>
+				<xs:element name="IQ_API_Submit_Creditor_Journal" type="TIQ_API_Submit_Creditor_Journal"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="IQ_API_Result">
+		<xs:annotation>
+			<xs:documentation>Result node - Contains Error and Successes</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_API_Error" type="IQ_API_Error"/>
+			<xs:element name="IQ_API_Success" type="IQ_API_Success_Result" minOccurs="0"/>
+			<xs:element name="IQ_API_Result_Data" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IQ_API_Error">
+		<xs:annotation>
+			<xs:documentation>Contains Error Code and Error Descriptive Data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_Error_Code" type="xs:int"/>
+			<xs:element name="IQ_Error_Data" type="TIQ_API_Error_Data"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IQ_API_Success_Result">
+		<xs:annotation>
+			<xs:documentation>Node Found within IQ_API_Result Node as returned by the API - Contains confirmation / extra data after successful API call</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_API_Success_Submit_Document" type="IQ_API_Success_Submit_Document" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IQ_API_Success_Submit_Document">
+		<xs:annotation>
+			<xs:documentation>Success Data of Document Submission</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="User_Document_Number"/>
+			<xs:element name="IQ_Document_Number"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IQ_API_Exported_Methods">
+		<xs:annotation>
+			<xs:documentation>Node showing all supported API Calls</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Method" type="TIQ_API_Exported_Method" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Error_Data">
+		<xs:annotation>
+			<xs:documentation>Group Node containing multiples of TIQ_API_Error_Data_Item nodes</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_Error_Data_Item" type="TIQ_API_Error_Data_Item" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Error_Data_Item">
+		<xs:annotation>
+			<xs:documentation>Extended Error Data - Code, Description and related XML Date (eg. document that failed)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_Error_Number" type="xs:int"/>
+			<xs:element name="IQ_Error_Description" type="xs:string"/>
+			<xs:element name="IQ_Error_Extended_Data" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQ_API_Exported_Method">
+		<xs:annotation>
+			<xs:documentation>String value of Method Name</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="TIQ_API_Filter_Operator">
+		<xs:annotation>
+			<xs:documentation>Enumerated Filter Type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="opEquals"/>
+			<xs:enumeration value="opNotEquals"/>
+			<xs:enumeration value="opLess"/>
+			<xs:enumeration value="opLessEqual"/>
+			<xs:enumeration value="opMore"/>
+			<xs:enumeration value="opMoreEqual"/>
+			<xs:enumeration value="opLike"/>
+			<xs:enumeration value="opNotLike"/>
+			<xs:enumeration value="opBlank"/>
+			<xs:enumeration value="opNotBlank"/>
+			<xs:enumeration value="opBetween"/>
+			<xs:enumeration value="opNotBetween"/>
+			<xs:enumeration value="opIn"/>
+			<xs:enumeration value="opNotIn"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQ_API_Filter_Concat_Operator">
+		<xs:annotation>
+			<xs:documentation>Enumerated Concetenation Type - for multiple Filter Parts</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="opOR"/>
+			<xs:enumeration value="opAND"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQ_API_Request_DB_Filter_Type">
+		<xs:annotation>
+			<xs:documentation>Type Identifier for Filters: Indicates if XML or TEXT filter specified</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="EAPIFilter_XML"/>
+			<xs:enumeration value="EAPIFilter_TEXT"/>
+			<xs:enumeration value="EAPIFilter_None"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQ_API_Filter_Operand_Type">
+		<xs:annotation>
+			<xs:documentation>Indicates Operand Data Type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="optype_string"/>
+			<xs:enumeration value="optype_integer"/>
+			<xs:enumeration value="optype_float"/>
+			<xs:enumeration value="optype_boolean"/>
+			<xs:enumeration value="optype_enum"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQ_API_Filter_Operand_Enum_Type">
+		<xs:annotation>
+			<xs:documentation>Indicates Enum Type if Data Type is opTypeEnum</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="opEnum_None"/>
+			<xs:enumeration value="opEnum_Stock_Category"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQ_API_Overrides">
+		<xs:annotation>
+			<xs:documentation>Contains Security Overrides</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_Import_Data_Error" type="TIQ_API_Submit_MasterData_Error" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQ_API_Submit_MasterData_Error">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="imeNone"/>
+			<xs:enumeration value="imeCritical"/>
+			<xs:enumeration value="imeZeroRecords"/>
+			<xs:enumeration value="imeInvalidMasterType"/>
+			<xs:enumeration value="imeInvalidEnumString"/>
+			<xs:enumeration value="imeInvalidCode"/>
+			<xs:enumeration value="imeInvalidDepartment"/>
+			<xs:enumeration value="imeInvalidColour"/>
+			<xs:enumeration value="imeInvalidLineColour"/>
+			<xs:enumeration value="imeInvalidRegSupplier"/>
+			<xs:enumeration value="imeInvalidVatrate"/>
+			<xs:enumeration value="imeInvalidSellPrice"/>
+			<xs:enumeration value="imeDuplicateBarcode"/>
+			<xs:enumeration value="imeDuplicateCode"/>
+			<xs:enumeration value="imeInvalidOrderMethod"/>
+			<xs:enumeration value="imeInvalidOrderFormula"/>
+			<xs:enumeration value="imeInvalidAVGCost"/>
+			<xs:enumeration value="imeInvalidMaxDiscount"/>
+			<xs:enumeration value="imeReportItemCircularRef"/>
+			<xs:enumeration value="imeInvalidReportCFactor"/>
+			<xs:enumeration value="imeCascadingCost"/>
+			<xs:enumeration value="imeInvalidSize"/>
+			<xs:enumeration value="imeInvalidAccount"/>
+			<xs:enumeration value="imeDuplicateAccount"/>
+			<xs:enumeration value="imeInvalidGroupAccount"/>
+			<xs:enumeration value="imeInvalidCurrency"/>
+			<xs:enumeration value="imeInvalidSettlementDisc"/>
+			<xs:enumeration value="imeInvalidLayout"/>
+			<xs:enumeration value="imeInvalidRoute"/>
+			<xs:enumeration value="imeInvalidRep"/>
+			<xs:enumeration value="imeInvalidRiskProfile"/>
+			<xs:enumeration value="imeInvalidInvDiscPerc"/>
+			<xs:enumeration value="imeReportItemOnhand"/>
+			<xs:enumeration value="imeInvalidCascadingCode"/>
+			<xs:enumeration value="imeInvalidNotification"/>
+			<xs:enumeration value="imeInvalidPriceList"/>
+			<xs:enumeration value="imeInvalidAccountGroup"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQ_API_Fallback_Data">
+		<xs:sequence>
+			<xs:element name="IQ_Fallback_Type" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_XML">
+		<xs:annotation>
+			<xs:documentation>One of the nodes under IQ_API. Used To Submit IQXML Data.</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_Company_Number"/>
+			<xs:element name="IQ_Terminal_Number" type="xs:integer"/>
+			<xs:element name="IQ_User_Number" type="xs:integer"/>
+			<xs:element name="IQ_User_Password" type="xs:string"/>
+			<xs:element name="IQ_Partner_Passphrase" type="xs:string"/>
+			<xs:element name="IQ_Submit_Data"/>
+			<xs:element name="IQ_Overrides" type="TIQ_API_Overrides"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Autoprocess_Data">
+		<xs:sequence>
+			<xs:element name="IQ_AutoProcess_Type" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Stock">
+		<xs:annotation>
+			<xs:documentation>Submission of Stock Items Data</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Debtor">
+		<xs:annotation>
+			<xs:documentation>Submission of Account Data</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Document">
+		<xs:annotation>
+			<xs:documentation>Submission o Document - Base Class</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_XML">
+				<xs:sequence>
+					<xs:element name="IQ_Fallback" type="TIQ_API_Fallback_Data" minOccurs="0"/>
+					<xs:element name="IQ_AutoProcess" type="TIQ_API_Autoprocess_Data" minOccurs="0"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Sales_Order">
+		<xs:annotation>
+			<xs:documentation>Submission of Sales Order Data</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_Document"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Invoice">
+		<xs:annotation>
+			<xs:documentation>Submission of Invoice</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_Document"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Account_Journal">
+		<xs:annotation>
+			<xs:documentation>Submission of Account Journals - Parent </xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Debtor_Journal">
+		<xs:annotation>
+			<xs:documentation>Submission of Debtors Journals</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_Account_Journal"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Creditor_Journal">
+		<xs:annotation>
+			<xs:documentation>Submission of Creditors Journals</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_Account_Journal"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Debtor_Price_List">
+		<xs:annotation>
+			<xs:documentation>Submission of Debtors Stock Price List Data</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Submit_Creditor_Price_List">
+		<xs:annotation>
+			<xs:documentation>Submission of Creditor Stock Price List Data</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Submit_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_XML">
+		<xs:annotation>
+			<xs:documentation>One of the nodes under IQ_API. Used to Request IQXML Data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="IQ_Company_Number" type="xs:string"/>
+			<xs:element name="IQ_Terminal_Number" type="xs:integer"/>
+			<xs:element name="IQ_User_Number" type="xs:integer"/>
+			<xs:element name="IQ_User_Password" type="xs:string"/>
+			<xs:element name="IQ_Partner_Passphrase" type="xs:string"/>
+			<xs:element name="Requested_Attributes" type="TIQ_API_Request_Attributes" minOccurs="0"/>
+			<xs:element name="Filter_Type" type="TIQ_API_Request_DB_Filter_Type" minOccurs="0"/>
+			<xs:element name="XML_Filter" type="TIQ_API_Request_DB_Filter" minOccurs="0"/>
+			<xs:element name="Text_Filter" type="xs:string" minOccurs="0"/>
+			<xs:element name="Related_Data" type="TIQ_API_Request_Related_Data" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="Journal_Batch_Name" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Stock">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_XML</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Debtor">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_XML</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Sales_Order">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_XML - Attributes Not Supported</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Invoice">
+		<xs:annotation>
+			<xs:documentation>Inherits From IQ_API_Request_XML - Attributes Not Supported</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Account_Journal">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_XML</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Debtor_Journal">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_Account_Journal</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_Account_Journal"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Creditor_Journal">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_Account_Journal</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_Account_Journal"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Ledger_Journal">
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Debtor_Price_List">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_XML</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Creditor_Price_List">
+		<xs:annotation>
+			<xs:documentation>Inherits from IQ_API_Request_XML</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Request_XML"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Attributes">
+		<xs:annotation>
+			<xs:documentation>Contains Requested Attributes</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Attribute" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Related_Data">
+		<xs:annotation>
+			<xs:documentation>Allows specification of Related Data Tables and their attributes</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Related_Data_Item" type="TIQ_API_Request_Related_Data_Item" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_Related_Data_Item">
+		<xs:sequence>
+			<xs:element name="Related_Data_Identifier">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="api_rd_Debtors_Reps"/>
+						<xs:enumeration value="api_rd_Debtors_ASM"/>
+						<xs:enumeration value="api_rd_UserData"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="Text_Filter" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Request_DB_Filter">
+		<xs:annotation>
+			<xs:documentation>XML FIlter Node - Contains Filter</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="XML_Filter_Part" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Attribute" type="xs:string"/>
+						<xs:element name="Operator" type="TIQ_API_Filter_Operator"/>
+						<xs:element name="Operands">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Operand" type="TIQ_API_Filter_Operand" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="Concatenation_Operator"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Filter_Operand">
+		<xs:annotation>
+			<xs:documentation>Operand - Contains Value and Type</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="Operand_Value" type="xs:string"/>
+			<xs:element name="Operand_Type" type="TIQ_API_Filter_Operand_Type"/>
+			<xs:element name="Operand_Enum_Type">
+				<xs:simpleType>
+					<xs:restriction base="TIQ_API_Filter_Operand_Enum_Type"/>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Email_Recipients">
+		<xs:sequence>
+			<xs:element name="Recipient" type="TIQ_API_Email_Recipient"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Email_Recipient">
+		<xs:sequence>
+			<xs:element name="Email_Address" type="xs:string"/>
+			<xs:element name="Recipient_Type">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="api_rt_To"/>
+						<xs:enumeration value="api_rt_CC"/>
+						<xs:enumeration value="api_rt_BCC"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Report_Variables">
+		<xs:sequence>
+			<xs:element name="Report_Variable" type="TIQ_API_Report_Variable" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Report_Variable">
+		<xs:sequence>
+			<xs:element name="Variable_Name" type="xs:string"/>
+			<xs:element name="Variable_Value" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Instruction_Set">
+		<xs:sequence>
+			<xs:element name="TIQ_API_Instruction" type="TIQ_API_Instruction" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Instruction">
+		<xs:sequence>
+			<xs:element name="Instruction_Type">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="apiitPrint"/>
+						<xs:enumeration value="apiitExportPDF"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Instruction_Delayed">
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Instruction"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Instruction_Print">
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Instruction_Delayed">
+				<xs:sequence>
+					<xs:element name="Document_Type" type="xs:string" minOccurs="0"/>
+					<xs:element name="Document_Reference" type="xs:string" minOccurs="0"/>
+					<xs:element name="Number_Of_Copies" type="xs:integer" minOccurs="0"/>
+					<xs:element name="Layout_Number" type="xs:integer" minOccurs="0"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Instruction_ExportPDF">
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Instruction_Print">
+				<xs:sequence>
+					<xs:element name="Export_Location" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Instruction_EmailPDF">
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Instruction_Print">
+				<xs:sequence>
+					<xs:element name="Recipients" type="TIQ_API_Email_Recipients"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQ_API_Instruction_Custom_Report">
+		<xs:complexContent>
+			<xs:extension base="TIQ_API_Instruction_Delayed">
+				<xs:sequence>
+					<xs:element name="Report_Name" type="xs:string"/>
+					<xs:element name="Report_Variables" type="TIQ_API_Report_Variables" minOccurs="0"/>
+					<xs:element name="Recipients" type="TIQ_API_Email_Recipients"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+</xs:schema>

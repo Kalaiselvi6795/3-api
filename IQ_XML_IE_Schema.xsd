@@ -1,0 +1,1438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 sp1 (http://www.altova.com) by End User (free.org) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="IQDocuments">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="IQ_Identification_Info" type="TIQID"/>
+				<xs:element name="Invoice" type="TIQDocumentDebtorInv"/>
+				<xs:element name="Credit_Note" type="TIQDocumentDebtorCRN"/>
+				<xs:element name="Sales_Order" type="TIQDocumentDebtorSOrder"/>
+				<xs:element name="Quote" type="TIQDocumentDebtorQuote"/>
+				<xs:element name="Job_Card" type="TIQDocumentDebtorJob"/>
+				<xs:element name="GRV" type="TIQDocumentCreditorGRV"/>
+				<xs:element name="RTS" type="TIQDocumentCreditorRTS"/>
+				<xs:element name="Purchase_Order" type="TIQDocumentCreditorPOrder"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="TIQID">
+		<xs:sequence>
+			<xs:element name="Company_Store_ID" type="xs:string"/>
+			<xs:element name="Company_Code" type="xs:string"/>
+			<xs:element name="Company_Name" type="xs:string"/>
+			<xs:element name="Company_Address1" type="xs:string"/>
+			<xs:element name="Company_Address2" type="xs:string"/>
+			<xs:element name="Company_Address3" type="xs:string"/>
+			<xs:element name="Company_Address4" type="xs:string"/>
+			<xs:element name="Company_Telephone1" type="xs:string"/>
+			<xs:element name="Company_Telephone2" type="xs:string"/>
+			<xs:element name="Company_Fax" type="xs:string"/>
+			<xs:element name="Company_Email" type="xs:string"/>
+			<xs:element name="Company_Tax" type="xs:string"/>
+			<xs:element name="Company_Registration_Number" type="xs:string"/>
+			<xs:element name="Company_Customs_Code" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentMaster">
+		<xs:sequence>
+			<xs:element name="Document_Number" type="xs:string"/>
+			<xs:element name="Delivery_Address_Information" type="TIQDocumentAddressMaster"/>
+			<xs:element name="Order_Number" type="xs:string"/>
+			<xs:element name="Delivery_Method" type="xs:string"/>
+			<xs:element name="Delivery_Note_Number" type="xs:string"/>
+			<xs:element name="Total_Vat" type="xs:float"/>
+			<xs:element name="Discount_Percentage" type="xs:float"/>
+			<xs:element name="Discount_Type" type="TIQDiscountType"/>
+			<xs:element name="Discount_Amount" type="xs:float"/>
+			<xs:element name="Long_Description" type="xs:string"/>
+			<xs:element name="Document_Total" type="xs:float"/>
+			<xs:element name="Total_Number_Of_Items" type="xs:float"/>
+			<xs:element name="Document_Description" type="xs:string"/>
+			<xs:element name="Print_Layout" type="xs:int"/>
+			<xs:element name="Warehouse" type="xs:string"/>
+			<xs:element name="Cashier_Number" type="xs:int"/>
+			<xs:element name="Document_Includes_VAT" type="xs:boolean"/>
+			<xs:element name="Currency" type="xs:string"/>
+			<xs:element name="Currency_Rate" type="xs:float"/>
+			<xs:element name="Internal_Order_Number" type="xs:string"/>
+			<xs:element name="Document_Terms" type="TIQTerms"/>
+			<xs:element name="Extra_Charges_Information" type="TIQDocumentExtraChargesMaster"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentMasterDebtor">
+		<xs:complexContent>
+			<xs:extension base="TIQDocumentMaster">
+				<xs:sequence>
+					<xs:element name="Debtor_Account" type="xs:string"/>
+					<xs:element name="Sales_Representative_Number" type="xs:int"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentMasterCreditor">
+		<xs:complexContent>
+			<xs:extension base="TIQDocumentMaster">
+				<xs:sequence>
+					<xs:element name="Creditor_Account" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentItem">
+		<xs:sequence>
+			<xs:element name="Stock_Code" type="xs:string"/>
+			<xs:element name="Comment" type="xs:string"/>
+			<xs:element name="Quantity" type="xs:float"/>
+			<xs:element name="Quantity_Invoiced" type="xs:float"/>
+			<xs:element name="Volumetrics" type="TIQDocumentVolumetricsItems"/>
+			<xs:element name="Item_Price_Inclusive" type="xs:float"/>
+			<xs:element name="Item_Price_Exclusive" type="xs:float"/>
+			<xs:element name="Discount_Percentage" type="xs:float"/>
+			<xs:element name="Line_Total_Inclusive" type="xs:float"/>
+			<xs:element name="Line_Total_Exclusive" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentItemsDebtor">
+		<xs:complexContent>
+			<xs:extension base="TIQDocumentItem"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentAddressMaster">
+		<xs:sequence>
+			<xs:element name="Delivery_Address_Detail" type="xs:string" minOccurs="0" maxOccurs="4"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentJobCardMaster">
+		<xs:sequence>
+			<xs:element name="Order_Date" type="xs:date"/>
+			<xs:element name="Expected_Date" type="xs:date"/>
+			<xs:element name="Labour_Amount" type="xs:float"/>
+			<xs:element name="Job_Description" type="xs:string"/>
+			<xs:element name="Fault_Description" type="xs:string"/>
+			<xs:element name="Job_Charge" type="xs:int"/>
+			<xs:element name="Job_Maximum_Total" type="xs:float"/>
+			<xs:element name="Job_Product" type="xs:string"/>
+			<xs:element name="Job_Booked_Serial" type="xs:string"/>
+			<xs:element name="Telephone_Number" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentExtraChargesMaster">
+		<xs:sequence>
+			<xs:element name="Extra_Charge_Information_1" type="TIQDocumentExtraChargesItem" minOccurs="0"/>
+			<xs:element name="Extra_Charge_Information_2" type="TIQDocumentExtraChargesItem" minOccurs="0"/>
+			<xs:element name="Extra_Charge_Information_3" type="TIQDocumentExtraChargesItem" minOccurs="0"/>
+			<xs:element name="Extra_Charge_Information_4" type="TIQDocumentExtraChargesItem" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentExtraChargesItem">
+		<xs:sequence>
+			<xs:element name="Extra_Charge_Description" type="xs:string"/>
+			<xs:element name="Extra_Charge_Amount" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentVolumetricsItems">
+		<xs:sequence>
+			<xs:element name="Units" type="xs:float"/>
+			<xs:element name="Volume_Length" type="xs:float"/>
+			<xs:element name="Volume_Width" type="xs:float"/>
+			<xs:element name="Volume_Height" type="xs:float"/>
+			<xs:element name="Volume_Quantity" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentItemSerials">
+		<xs:sequence>
+			<xs:element name="Serial" type="xs:string" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentOrderMaster">
+		<xs:sequence>
+			<xs:element name="Order_Date" type="xs:date"/>
+			<xs:element name="Expected_Date" type="xs:date"/>
+			<xs:element name="Credit_Approver_Number" type="xs:int"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentDebtorInv">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterDebtor">
+							<xs:sequence>
+								<xs:element name="Invoice_Date" type="xs:date"/>
+								<xs:element name="Picker_Number" type="xs:int"/>
+								<xs:element name="Date_Picked_On" type="xs:date"/>
+								<xs:element name="Credit_Note_Quantity" type="xs:float"/>
+								<xs:element name="Loyalty_Account" type="xs:string"/>
+								<xs:element name="Payment_Information" type="TIQPaymentInformation"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="TIQDocumentItem">
+										<xs:sequence>
+											<xs:element name="Serials" type="TIQDocumentItemSerials"/>
+										</xs:sequence>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentDebtorCRN">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterDebtor">
+							<xs:sequence>
+								<xs:element name="Invoice_Date" type="xs:date"/>
+								<xs:element name="Original_Document" type="xs:string"/>
+								<xs:element name="Credit_Note_Quantity" type="xs:float"/>
+								<xs:element name="Loyalty_Account" type="xs:string"/>
+								<xs:element name="Payment_Information" type="TIQPaymentInformation"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="TIQDocumentItem">
+										<xs:sequence>
+											<xs:element name="Serials" type="TIQDocumentItemSerials"/>
+										</xs:sequence>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentDebtorSOrder">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterDebtor">
+							<xs:sequence>
+								<xs:element name="Order_Information" type="TIQDocumentOrderMaster"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="TIQDocumentItem"/>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentDebtorQuote">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterDebtor">
+							<xs:sequence>
+								<xs:element name="Order_Date" type="xs:date"/>
+								<xs:element name="Telephone_Number" type="xs:string"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" type="TIQDocumentItem" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentDebtorJob">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterDebtor">
+							<xs:sequence>
+								<xs:element name="Job_Card_Information" type="TIQDocumentJobCardMaster"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="TIQDocumentItem">
+										<xs:sequence>
+											<xs:element name="Serials" type="TIQDocumentItemSerials"/>
+											<xs:element name="Supplier" type="xs:string"/>
+										</xs:sequence>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentCreditorGRV">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterCreditor">
+							<xs:sequence>
+								<xs:element name="GRV_Date" type="xs:date"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="TIQDocumentItem">
+										<xs:sequence>
+											<xs:element name="Serials" type="TIQDocumentItemSerials"/>
+											<xs:element name="Supplier" type="xs:string"/>
+										</xs:sequence>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentCreditorRTS">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterCreditor">
+							<xs:sequence>
+								<xs:element name="GRV_Date" type="xs:date"/>
+								<xs:element name="Original_Document" type="xs:string"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="TIQDocumentItem">
+										<xs:sequence>
+											<xs:element name="Serials" type="TIQDocumentItemSerials"/>
+										</xs:sequence>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDocumentCreditorPOrder">
+		<xs:sequence>
+			<xs:element name="Document">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="TIQDocumentMasterCreditor">
+							<xs:sequence>
+								<xs:element name="Order_Information" type="TIQDocumentOrderMaster"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" type="TIQDocumentItem" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQDiscountType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Percentage"/>
+			<xs:enumeration value="Inclusive"/>
+			<xs:enumeration value="Exclusive"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="IQMasters">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="IQ_Identification_Info" type="TIQID"/>
+				<xs:element name="Stock" type="TIQMasterStock"/>
+				<xs:element name="Debtor" type="TIQMasterDebtor"/>
+				<xs:element name="Creditor" type="TIQMasterCreditor"/>
+				<xs:element name="Stock_Major_Department" type="TIQMasterStockMajorDepartment"/>
+				<xs:element name="Stock_Minor_Department" type="TIQMasterStockMinorDepartment"/>
+				<xs:element name="Stock_Category" type="TIQMasterStockCategory"/>
+				<xs:element name="Stock_Range" type="TIQMasterStockRange"/>
+				<xs:element name="Promotion" type="TIQPromotionsMaster"/>
+				<xs:element name="Debtor_Store_Department" type="TIQDebtorStoreDepartmentsMaster"/>
+				<xs:element name="Creditor_Store_Department" type="TIQCreditorStoreDepartmentsMaster"/>
+				<xs:element name="Stock_Contract_Price_Department">
+					<xs:complexType>
+						<xs:complexContent>
+							<xs:extension base="TIQStockContractPriceMasterDepartments"/>
+						</xs:complexContent>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Stock_Contract_Price_Product" type="TIQStockContractPriceMasterProduct"/>
+				<xs:element name="Sales_Representative" type="TIQRepSalesRepresentatives"/>
+				<xs:element name="Area_Sales_Manager" type="TIQRepAreaSalesManager"/>
+				<xs:element name="Debtor_Stock_Price_List" type="TIQStockPriceListDebtor"/>
+				<xs:element name="Creditor_Stock_Price_List" type="TIQStockPriceListCreditor"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="TIQMasterStock">
+		<xs:all>
+			<xs:element name="Stock_Code" type="xs:string"/>
+			<xs:element name="Barcode" type="TIQStockBarcode"/>
+			<xs:element name="Multiple_Barcodes" type="TIQMasterStockBarcodes"/>
+			<xs:element name="General_Code" type="xs:string"/>
+			<xs:element name="Description" type="xs:string"/>
+			<xs:element name="Major_Department" type="xs:string"/>
+			<xs:element name="Minor_Department" type="xs:string"/>
+			<xs:element name="Category" type="xs:string"/>
+			<xs:element name="Range" type="xs:string"/>
+			<xs:element name="Item_Category" type="TIQStockItemCategory"/>
+			<xs:element name="Use_Fixed_Cost" type="xs:boolean"/>
+			<xs:element name="Cost_As_Percentage_Of_Sell_Price" type="xs:float"/>
+			<xs:element name="Pack_Size" type="xs:float"/>
+			<xs:element name="Pack_Description" type="xs:string"/>
+			<xs:element name="Bin_Location" type="xs:string"/>
+			<xs:element name="DATE_LastMoved" type="xs:date"/>
+			<xs:element name="DATE_LastPurchased" type="xs:date"/>
+			<xs:element name="DATE_LastSold" type="xs:date"/>
+			<xs:element name="Previous_SellingPrice" type="xs:int"/>
+			<xs:element name="Previous_SellingPrice_Date" type="xs:date"/>
+			<xs:element name="Is_Sell_Price_Inclusive" type="xs:boolean"/>
+			<xs:element name="Sell_Prices">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Sell_Price" type="TIQMasterStockPrices" maxOccurs="5"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="LayBye_Onhand" type="xs:int"/>
+			<xs:element name="Average_Cost" type="xs:float"/>
+			<xs:element name="Minimum_Level" type="xs:float"/>
+			<xs:element name="Maximum_Level" type="xs:float"/>
+			<xs:element name="ReOrder_Level" type="xs:float"/>
+			<xs:element name="ReOrder_Quantity" type="xs:float"/>
+			<xs:element name="Store_Serial_Numbers" type="xs:boolean"/>
+			<xs:element name="Sales_Order" type="xs:int"/>
+			<xs:element name="Purchase_Order" type="xs:int"/>
+			<xs:element name="Transfer_Requests" type="xs:int"/>
+			<xs:element name="Transfer_Requests_Out" type="xs:int"/>
+			<xs:element name="Vat_Rate" type="TIQStockVatRate"/>
+			<xs:element name="Label_Quantity" type="xs:integer"/>
+			<xs:element name="Auto_Calculation_On" type="TIQStockAutoCalculation"/>
+			<xs:element name="Markup_Cost_To_Use" type="TIQStockCost"/>
+			<xs:element name="Reporting_Item"/>
+			<xs:element name="Reporting_Factor"/>
+			<xs:element name="Modules_Onhold">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Module_Onhold" type="TIQOnHoldType" maxOccurs="13"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PictureSmall" type="xs:base64Binary"/>
+			<xs:element name="PictureMedium" type="xs:base64Binary"/>
+			<xs:element name="AssociatedItems" type="TIQMasterStockAssociatedItems"/>
+			<xs:element name="Regular_Supplier" type="xs:string"/>
+			<xs:element name="Supplier_Item_Code" type="xs:string"/>
+			<xs:element name="Suppliers" type="TIQMasterStockSuppliers"/>
+			<xs:element name="Style" type="xs:string"/>
+			<xs:element name="Colour_Number" type="xs:int"/>
+			<xs:element name="Size_Number" type="xs:int"/>
+			<xs:element name="New_Prices">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="New_Price" type="xs:float" maxOccurs="5"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Extended_Description" type="xs:string"/>
+			<xs:element name="Notes" type="xs:string"/>
+			<xs:element name="Picture" type="xs:base64Binary"/>
+			<xs:element name="Picture_Name" type="xs:string"/>
+			<xs:element name="Created" type="xs:dateTime"/>
+			<xs:element name="Modified" type="xs:dateTime"/>
+			<xs:element name="Cashier" type="xs:int"/>
+			<xs:element name="Boxes" type="xs:int"/>
+			<xs:element name="Maximum_Discount" type="xs:float"/>
+			<xs:element name="Is_Section7_Exempt" type="xs:boolean"/>
+			<xs:element name="Disallow_Decimals" type="xs:boolean"/>
+			<xs:element name="Unit_Of_Measure" type="TIQStockVolumetrics"/>
+			<xs:element name="Line_Colour_Type" type="xs:int"/>
+			<xs:element name="Is_Scale_Item" type="xs:boolean"/>
+			<xs:element name="Status" type="xs:string"/>
+			<xs:element name="Ordering_Method" type="TIQStockOrderMethod"/>
+			<xs:element name="Order_Formula_Number" type="xs:int"/>
+			<xs:element name="Override_GRV_Labels" type="xs:boolean"/>
+			<xs:element name="Override_GRV_Label_Quantity" type="xs:int"/>
+			<xs:element name="ABC_Classification" type="TIQStockABCClassification"/>
+			<xs:element name="ABC_Classification_GP_Percentage" type="xs:float"/>
+			<xs:element name="Onhand" type="xs:int"/>
+			<xs:element name="Discount_In_Modules">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Discount_In_Module" type="TIQStockDiscount" maxOccurs="9"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Shelf_Life" type="xs:int"/>
+			<xs:element name="Last_Stock_Take" type="xs:date"/>
+			<xs:element name="Document_Source" type="xs:int"/>
+			<xs:element name="Web_Item" type="xs:boolean"/>
+			<xs:element name="Enable_Associated_Items" type="xs:int"/>
+			<xs:element name="Exclude_GRV_Extra" type="xs:boolean"/>
+			<xs:element name="Exclude_Selling_Value" type="xs:int"/>
+			<xs:element name="Is_Batch_Control" type="xs:boolean"/>
+			<xs:element name="Default_Line_Sales_Representative" type="xs:int"/>
+			<xs:element name="Web_Categories">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Web_Category" type="TIQStockWebCategory"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterStockPrices">
+		<xs:sequence>
+			<xs:element name="Inclusive" type="xs:float"/>
+			<xs:element name="Exclusive" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterStockBarcodes"/>
+	<xs:complexType name="TIQMasterStockSuppliers">
+		<xs:sequence>
+			<xs:element name="Supplier" type="TIQStockSupplier" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterStockAssociatedItems">
+		<xs:sequence>
+			<xs:element name="Item" type="TIQStockAssociatedItemList" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockWebCategories">
+		<xs:sequence>
+			<xs:element name="Web_Category" type="TIQStockWebCategory"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterStockMajorDepartment">
+		<xs:sequence>
+			<xs:element name="Department" type="xs:string"/>
+			<xs:element name="Department_Description" type="xs:string"/>
+			<xs:element name="Sales_Account" type="xs:string"/>
+			<xs:element name="Sales_Export_Account" type="xs:string"/>
+			<xs:element name="Cost_Of_Sale_Account" type="xs:string"/>
+			<xs:element name="Stock_Account" type="xs:string"/>
+			<xs:element name="Cost_Account" type="xs:string"/>
+			<xs:element name="Cost_Sales_Adjust_Account" type="xs:string"/>
+			<xs:element name="Negative_Department" type="xs:boolean"/>
+			<xs:element name="Ledger_Department" type="xs:string"/>
+			<xs:element name="Post_Method" type="TIQStockMajorDepartmentPostingMethod"/>
+			<xs:element name="Commission_Exclude" type="xs:boolean"/>
+			<xs:element name="Max_GRV_Variance_Percentage" type="xs:float"/>
+			<xs:element name="Order_Method" type="TIQStockMajorDepartmentOrderMethod"/>
+			<xs:element name="Order_Formula" type="xs:integer"/>
+			<xs:element name="Royalty_Rate" type="xs:float"/>
+			<xs:element name="Advertising_Rate" type="xs:float"/>
+			<xs:element name="Target_GP_Percentage" type="xs:float"/>
+			<xs:element name="Target_GP_Percentage_Sales" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQStockMajorDepartmentOrderMethod">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Normal"/>
+			<xs:enumeration value="Replenishment"/>
+			<xs:enumeration value="Custom"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockMajorDepartmentPostingMethod">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Perpetual"/>
+			<xs:enumeration value="Periodic"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQMasterStockMinorDepartment">
+		<xs:sequence>
+			<xs:element name="Group_Code" type="xs:string"/>
+			<xs:element name="Group_Description" type="xs:string"/>
+			<xs:element name="Generic_Code" type="xs:string"/>
+			<xs:element name="Department_Code" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterStockCategory">
+		<xs:sequence>
+			<xs:element name="Category" type="xs:string"/>
+			<xs:element name="Category_Description" type="xs:string"/>
+			<xs:element name="Group" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterStockRange">
+		<xs:sequence>
+			<xs:element name="Range" type="xs:string"/>
+			<xs:element name="Range_Description" type="xs:string"/>
+			<xs:element name="Category" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterAccounts">
+		<xs:sequence>
+			<xs:element name="ID_Number" type="xs:string"/>
+			<xs:element name="Date_Of_Birth" type="xs:date"/>
+			<xs:element name="Title" type="xs:string"/>
+			<xs:element name="Initials" type="xs:string"/>
+			<xs:element name="Postal_Address_Details" type="TIQMasterAccountsAddress"/>
+			<xs:element name="Delivery_Address_Details" type="TIQMasterAccountsAddress"/>
+			<xs:element name="Additional_Addresses">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Additional_Address" type="TIQMasterAccountsExtraAddress" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Contact_Person" type="xs:string"/>
+			<xs:element name="Credit_Limit" type="xs:float"/>
+			<xs:element name="Telephone_Numbers">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Telephone_Number" type="xs:string" maxOccurs="2"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="Cellphone_Number" type="xs:string"/>
+			<xs:element name="Email_Address" type="xs:string"/>
+			<xs:element name="Allow_Use_Of_Email_Address" type="xs:boolean"/>
+			<xs:element name="Fax_Number" type="xs:string"/>
+			<xs:element name="Tax_Number" type="xs:string"/>
+			<xs:element name="Area" type="xs:string"/>
+			<xs:element name="Status" type="xs:string"/>
+			<xs:element name="Settlement_Discount_Percentage" type="xs:float"/>
+			<xs:element name="Company_Registration_Number" type="xs:string"/>
+			<xs:element name="Bank_Name" type="xs:string"/>
+			<xs:element name="Bank_Branch_Code" type="xs:string"/>
+			<xs:element name="Bank_Branch_EFT_Number" type="xs:string"/>
+			<xs:element name="Bank_Account_Number" type="xs:string"/>
+			<xs:element name="Bank_Sub_Account_Number" type="xs:string"/>
+			<xs:element name="Require_Bank_Proof_Of_Payment" type="xs:boolean"/>
+			<xs:element name="Bank_Account_Type" type="TIQAccountBankAccountType"/>
+			<xs:element name="Group_Account" type="xs:string"/>
+			<xs:element name="Currency" type="xs:string"/>
+			<xs:element name="Comment" type="xs:string"/>
+			<xs:element name="Cashier" type="xs:int"/>
+			<xs:element name="Picture" type="xs:base64Binary"/>
+			<xs:element name="Picture_Name" type="xs:string"/>
+			<xs:element name="Is_Exclusive" type="xs:boolean"/>
+			<xs:element name="Payment_Method" type="TIQAccountPaymentMethod"/>
+			<xs:element name="Store_Departments" type="TIQMasterAccountsStoreDepartments" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterDebtor">
+		<xs:complexContent>
+			<xs:extension base="TIQMasterAccounts">
+				<xs:sequence>
+					<xs:element name="Debtor_Account" type="xs:string"/>
+					<xs:element name="Debtor_Name" type="xs:string"/>
+					<xs:element name="Debtor_Group" type="xs:string"/>
+					<xs:element name="Debtor_Type" type="TIQDebtorType"/>
+					<xs:element name="Debtor_Onhold">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="Module_Onhold" type="TIQOnHoldType" maxOccurs="8"/>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="Terms" type="TIQDebtorTerms"/>
+					<xs:element name="Delibery_Route" type="xs:string"/>
+					<xs:element name="Credit_Limit_Insured" type="xs:float"/>
+					<xs:element name="Credit_Limit_Reserved" type="xs:float"/>
+					<xs:element name="Preferred_Sell_Price" type="TIQDebtorPriceList"/>
+					<xs:element name="Invoice_Discount_Percentage" type="xs:float"/>
+					<xs:element name="Apply_As_Line_Discount" type="xs:boolean"/>
+					<xs:element name="Normal_Representative" type="xs:int"/>
+					<xs:element name="Invoice_Layout" type="xs:int"/>
+					<xs:element name="Vat_Status" type="TIQDebtorVatStatus"/>
+					<xs:element name="Charge_Interest" type="xs:boolean"/>
+					<xs:element name="Interest_Rate" type="xs:float"/>
+					<xs:element name="Interest_Risk_Profile" type="xs:int"/>
+					<xs:element name="Export_Status" type="TIQDebtorExportStatus"/>
+					<xs:element name="Allow_Cash_Sale" type="xs:boolean"/>
+					<xs:element name="Require_Invoice_Order_Number" type="xs:boolean"/>
+					<xs:element name="Notification" type="xs:string"/>
+					<xs:element name="Allow_SMS_Marketing" type="xs:boolean"/>
+					<xs:element name="Own_Price_List_Number" type="xs:int"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterCreditor">
+		<xs:complexContent>
+			<xs:extension base="TIQMasterAccounts">
+				<xs:sequence>
+					<xs:element name="Creditor_Account" type="xs:string"/>
+					<xs:element name="Creditor_Name" type="xs:string"/>
+					<xs:element name="Creditor_Group" type="xs:string"/>
+					<xs:element name="Creditor_Onhold">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="Module_Onhold" type="TIQOnHoldType" maxOccurs="5"/>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="Terms" type="TIQCreditorTerms"/>
+					<xs:element name="Vat_Status" type="TIQCreditorVatStatus"/>
+					<xs:element name="GRV_Layout" type="xs:int"/>
+					<xs:element name="Special_Price_List_Number" type="xs:int"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterAccountsAddress">
+		<xs:sequence>
+			<xs:element name="Address" type="xs:string" maxOccurs="4"/>
+			<xs:element name="Postal_Code" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterAccountsExtraAddress">
+		<xs:sequence>
+			<xs:element name="Branch_Number" type="xs:string"/>
+			<xs:element name="Company_Name" type="xs:string"/>
+			<xs:element name="Contact_Name" type="xs:string"/>
+			<xs:element name="Contact_Number"/>
+			<xs:element name="Address1" type="xs:string"/>
+			<xs:element name="Address2"/>
+			<xs:element name="Address3"/>
+			<xs:element name="Address4"/>
+			<xs:element name="Postal_Code" type="xs:string"/>
+			<xs:element name="Cellphone" type="xs:string"/>
+			<xs:element name="Fax_Number" type="xs:string"/>
+			<xs:element name="Email_Address" type="xs:string"/>
+			<xs:element name="Email_Modules">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Module_Name" type="TIQModuleType" maxOccurs="10"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQMasterAccountsStoreDepartments">
+		<xs:sequence>
+			<xs:element name="StoreDepartment_Name" type="xs:string"/>
+			<xs:element name="StoreDepartment_Description" type="xs:string"/>
+			<xs:element name="Modified" type="xs:date"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockSupplier">
+		<xs:sequence>
+			<xs:element name="Supplier_Account" type="xs:string"/>
+			<xs:element name="Supplier_Code" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockAssociatedItemList">
+		<xs:sequence>
+			<xs:element name="StockAssociatedCode" type="xs:string"/>
+			<xs:element name="Description" type="xs:string"/>
+			<xs:element name="PriceExc" type="xs:float"/>
+			<xs:element name="PriceInc" type="xs:float"/>
+			<xs:element name="Quantity" type="xs:float"/>
+			<xs:element name="LineDiscount" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockWebCategory">
+		<xs:sequence>
+			<xs:element name="Category_Code" type="xs:string"/>
+			<xs:element name="Category_Name" type="xs:string"/>
+			<xs:element name="Category_Description" type="xs:string"/>
+			<xs:element name="Priority" type="xs:int"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQDebtorType">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockItemCategory">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Stock Item"/>
+			<xs:enumeration value="Non Stock Item"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockVolumetrics">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Units"/>
+			<xs:enumeration value="Squares"/>
+			<xs:enumeration value="Cubes"/>
+			<xs:enumeration value="Linear"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockOrderMethod">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Normal"/>
+			<xs:enumeration value="Replenishment"/>
+			<xs:enumeration value="Custom"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockBarcode">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="TIQModuleType">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="TIQOnHoldType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Invoices and Recurring Charges"/>
+			<xs:enumeration value="Credit Notes"/>
+			<xs:enumeration value="Goods Receiving"/>
+			<xs:enumeration value="Returns"/>
+			<xs:enumeration value="Purchase Orders"/>
+			<xs:enumeration value="Sales Orders"/>
+			<xs:enumeration value="Quotes"/>
+			<xs:enumeration value="Job Cards"/>
+			<xs:enumeration value="Point Of Sale"/>
+			<xs:enumeration value="Stock Transfers"/>
+			<xs:enumeration value="Stock Transfer Requests"/>
+			<xs:enumeration value="Bill Of Quantities"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockDiscount">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Invoices and Recurring Charges"/>
+			<xs:enumeration value="Credit Notes"/>
+			<xs:enumeration value="Goods Receiving"/>
+			<xs:enumeration value="Returns"/>
+			<xs:enumeration value="Purchase Orders"/>
+			<xs:enumeration value="Sales Orders"/>
+			<xs:enumeration value="Quotes"/>
+			<xs:enumeration value="Job Cards"/>
+			<xs:enumeration value="Point Of Sale"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockAutoCalculation">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Never"/>
+			<xs:enumeration value="Average Cost"/>
+			<xs:enumeration value="Latest Cost"/>
+			<xs:enumeration value="Selected Cost"/>
+			<xs:enumeration value="Future Cost"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockCost">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Average Cost"/>
+			<xs:enumeration value="Latest Cost"/>
+			<xs:enumeration value="Future Cost"/>
+			<xs:enumeration value="Highest Latest Or Average Cost"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockABCClassification">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Class A"/>
+			<xs:enumeration value="Class B"/>
+			<xs:enumeration value="Class C"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStockVatRate">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="No Vat Applicable"/>
+			<xs:enumeration value="Normal Vat"/>
+			<xs:enumeration value="Zero Rated"/>
+			<xs:enumeration value="Exempt"/>
+			<xs:enumeration value="Bad Debt"/>
+			<xs:enumeration value="Not Defined"/>
+			<xs:enumeration value="Capital Goods Vat"/>
+			<xs:enumeration value="Zero Rated (Exported)"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQDebtorTerms">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="COD"/>
+			<xs:enumeration value="30 Days"/>
+			<xs:enumeration value="60 Days"/>
+			<xs:enumeration value="90 Days"/>
+			<xs:enumeration value="120 Days"/>
+			<xs:enumeration value="150 Days"/>
+			<xs:enumeration value="180 Days"/>
+			<xs:enumeration value="LC"/>
+			<xs:enumeration value="CAD"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQCreditorTerms">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="COD"/>
+			<xs:enumeration value="30 Days"/>
+			<xs:enumeration value="60 Days"/>
+			<xs:enumeration value="90 Days"/>
+			<xs:enumeration value="150 Days"/>
+			<xs:enumeration value="120 Days"/>
+			<xs:enumeration value="180 Days"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQDebtorPriceList">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Retail Price"/>
+			<xs:enumeration value="Wholesale Price"/>
+			<xs:enumeration value="Alternative Price 1"/>
+			<xs:enumeration value="Alternative Price 2"/>
+			<xs:enumeration value="Alternative Price 3"/>
+			<xs:enumeration value="Cost"/>
+			<xs:enumeration value="Own Pricelist"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQDebtorVatStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Normal"/>
+			<xs:enumeration value="Export"/>
+			<xs:enumeration value="Section 7 Exempt"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQCreditorVatStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Registered Vendor"/>
+			<xs:enumeration value="Non Registered Vendor"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQDebtorExportStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Local"/>
+			<xs:enumeration value="Export"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQAccountPaymentMethod">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="EFT"/>
+			<xs:enumeration value="Cheque"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQAccountBankAccountType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Current"/>
+			<xs:enumeration value="Savings"/>
+			<xs:enumeration value="Transmission"/>
+			<xs:enumeration value="Bond Account"/>
+			<xs:enumeration value="Sub-share Account"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQTerms">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Not Applicable"/>
+			<xs:enumeration value="COD"/>
+			<xs:enumeration value="30 Days"/>
+			<xs:enumeration value="60 Days"/>
+			<xs:enumeration value="90 Days"/>
+			<xs:enumeration value="120 Days"/>
+			<xs:enumeration value="150 Days"/>
+			<xs:enumeration value="180 Days"/>
+			<xs:enumeration value="LC"/>
+			<xs:enumeration value="CAD"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQPaymentInformation">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="Payment_Item" type="TIQPaymentItem"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQPaymentItem">
+		<xs:sequence>
+			<xs:element name="Media_Code" type="xs:string"/>
+			<xs:element name="Amount" type="xs:float"/>
+			<xs:element name="Change" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="IQSystems">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="IQ_Identification_Info" type="TIQID"/>
+				<xs:element name="Group_Access" type="TIQSystemGroupAccess"/>
+				<xs:element name="User_Access" type="TIQSystemUserAccess"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="TIQSystemGroupAccess">
+		<xs:sequence>
+			<xs:element name="Group" type="TIQSystemGroupAccessGroup"/>
+			<xs:element name="Security_Data" type="TIQSystemSecurityData"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQSystemGroupAccessGroup">
+		<xs:sequence>
+			<xs:element name="Group_ID" type="xs:integer"/>
+			<xs:element name="Group_Description" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQSystemSecurityData">
+		<xs:sequence>
+			<xs:element name="Security_Item" type="TIQSystemSecurityDataItem" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQSystemSecurityDataItem">
+		<xs:sequence>
+			<xs:element name="Profile_ID" type="xs:integer"/>
+			<xs:element name="Security_ID" type="xs:integer"/>
+			<xs:element name="Access" type="xs:boolean"/>
+			<xs:element name="Warning" type="xs:boolean"/>
+			<xs:element name="Variance" type="xs:integer"/>
+			<xs:element name="Is_Menu_Item" type="xs:boolean"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQSystemUserAccess">
+		<xs:sequence>
+			<xs:element name="Staff" type="TIQSystemUserAccessStaff"/>
+			<xs:element name="Profiles" type="TIQSystemUserAccessProfiles"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQSystemUserAccessStaff">
+		<xs:sequence>
+			<xs:element name="Staff_Details" type="TIQSystemUserAccessStaffDetails"/>
+			<xs:element name="Companies" type="TIQStaffUserAccessStaffCompanies"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQSystemUserAccessStaffDetails">
+		<xs:sequence>
+			<xs:element name="Staff_ID" type="xs:integer"/>
+			<xs:element name="Staff_Initial" type="xs:string"/>
+			<xs:element name="Pin" type="xs:string"/>
+			<xs:element name="Access" type="TIQStaffDetailsAccess"/>
+			<xs:element name="Firstname" type="xs:string"/>
+			<xs:element name="Surname" type="xs:string"/>
+			<xs:element name="Address_Information" type="TIQStaffDetailsAddress"/>
+			<xs:element name="Post_Code" type="xs:string"/>
+			<xs:element name="Email" type="xs:string"/>
+			<xs:element name="Telephone" type="xs:string"/>
+			<xs:element name="Cellphone" type="xs:string"/>
+			<xs:element name="Report_Profile" type="xs:integer"/>
+			<xs:element name="Pin_Change_Date" type="xs:date"/>
+			<xs:element name="Force_Pin_Change" type="TIQStaffDetailsForcePinChange"/>
+			<xs:element name="Auto_Change_Pass" type="xs:boolean"/>
+			<xs:element name="Auto_Change_Pass_Days" type="xs:integer"/>
+			<xs:element name="Auto_Change_Last_Date" type="xs:date"/>
+			<xs:element name="Use_Classic_Menu" type="xs:boolean"/>
+			<xs:element name="Notify" type="xs:boolean"/>
+			<xs:element name="Ask_For_Pin" type="TIQStaffDetailsAskPin"/>
+			<xs:element name="Charset" type="TIQStaffDetailsCharset"/>
+			<xs:element name="Language" type="TIQStaffDetailsLanguage"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQStaffDetailsAccess">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Administrator"/>
+			<xs:enumeration value="Normal User"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQStaffDetailsAddress">
+		<xs:sequence>
+			<xs:element name="Address1" type="xs:string"/>
+			<xs:element name="Address2" type="xs:string"/>
+			<xs:element name="Address3" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQStaffDetailsForcePinChange">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Yes"/>
+			<xs:enumeration value="On Next Login"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStaffDetailsAskPin">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Once"/>
+			<xs:enumeration value="Default"/>
+			<xs:enumeration value="Continuously"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStaffDetailsCharset">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ANSI_CHARSET"/>
+			<xs:enumeration value="DEFAULT_CHARSET"/>
+			<xs:enumeration value="SYMBOL_CHARSET"/>
+			<xs:enumeration value="MAC_CHARSET"/>
+			<xs:enumeration value="SHIFTJIS_CHARSET"/>
+			<xs:enumeration value="HANGEUL_CHARSET"/>
+			<xs:enumeration value="JOHAB_CHARSET"/>
+			<xs:enumeration value="GB2312_CHARSET"/>
+			<xs:enumeration value="CHINESEBIG5_CHARSET"/>
+			<xs:enumeration value="GREEK_CHARSET"/>
+			<xs:enumeration value="TURKISH_CHARSET"/>
+			<xs:enumeration value="HEBREW_CHARSET"/>
+			<xs:enumeration value="ARABIC_CHARSET"/>
+			<xs:enumeration value="BALTIC_CHARSET"/>
+			<xs:enumeration value="RUSSIAN_CHARSET"/>
+			<xs:enumeration value="THAI_CHARSET"/>
+			<xs:enumeration value="EASTEUROPE_CHARSET"/>
+			<xs:enumeration value="OEM_CHARSET"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TIQStaffDetailsLanguage">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Afrikaans"/>
+			<xs:enumeration value="English"/>
+			<xs:enumeration value="Portuguese"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQStaffUserAccessStaffCompanies">
+		<xs:sequence>
+			<xs:element name="Company" type="TIQCompaniesUserAccessCompany" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQCompaniesUserAccessCompany">
+		<xs:sequence>
+			<xs:element name="Company_ID" type="xs:string"/>
+			<xs:element name="Access" type="xs:boolean"/>
+			<xs:element name="Profile" type="xs:integer"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQSystemUserAccessProfiles">
+		<xs:sequence>
+			<xs:element name="Profile" type="TIQProfilesUserAccessProfile" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQProfilesUserAccessProfile">
+		<xs:sequence>
+			<xs:element name="Profile_ID" type="xs:integer"/>
+			<xs:element name="Description" type="xs:string"/>
+			<xs:element name="Security_Data" type="TIQSystemSecurityData"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="IQJournals">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Debtor_Journal" type="TIQJournalDebtor"/>
+				<xs:element name="Creditor_Journal" type="TIQJournalCreditor"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="TIQJournalBase">
+		<xs:sequence>
+			<xs:element name="Branch" type="xs:string"/>
+			<xs:element name="Department" type="xs:string"/>
+			<xs:element name="Date" type="xs:date"/>
+			<xs:element name="Reference" type="xs:string"/>
+			<xs:element name="Order_Number" type="xs:string"/>
+			<xs:element name="Notes" type="xs:string"/>
+			<xs:element name="Journal_Code" type="TIQJournalCodes"/>
+			<xs:element name="Amount" type="xs:double"/>
+			<xs:element name="Currency_Rate" type="xs:int"/>
+			<xs:element name="Splits" type="TIQJournalSplits"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQJournalDebtor">
+		<xs:complexContent>
+			<xs:extension base="TIQJournalBase">
+				<xs:sequence>
+					<xs:element name="Debtor_Account"/>
+					<xs:element name="Sales_Representative_Number" type="xs:int"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQJournalCreditor">
+		<xs:complexContent>
+			<xs:extension base="TIQJournalBase">
+				<xs:sequence>
+					<xs:element name="Creditor_Account" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQJournalSplits">
+		<xs:sequence>
+			<xs:element name="Split" type="TIQJournalSplit" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQJournalSplit">
+		<xs:sequence>
+			<xs:element name="Ledger_Account" type="xs:string"/>
+			<xs:element name="Reference" type="xs:string"/>
+			<xs:element name="Vat_Rate" type="xs:int"/>
+			<xs:element name="Amount" type="xs:double"/>
+			<xs:element name="Branch" type="xs:string"/>
+			<xs:element name="Department" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQJournalCodes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CN"/>
+			<xs:enumeration value="DS"/>
+			<xs:enumeration value="IN"/>
+			<xs:enumeration value="IT"/>
+			<xs:enumeration value="JC"/>
+			<xs:enumeration value="JD"/>
+			<xs:enumeration value="PM"/>
+			<xs:enumeration value="RF"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQJournalLedger">
+		<xs:sequence>
+			<xs:element name="Date" type="xs:date"/>
+			<xs:element name="Account" type="xs:string"/>
+			<xs:element name="Reference" type="xs:string"/>
+			<xs:element name="Description" type="xs:string"/>
+			<xs:element name="Trading_Branch" type="xs:string" minOccurs="0"/>
+			<xs:element name="Information_Branch" type="xs:string" minOccurs="0"/>
+			<xs:element name="Department" type="xs:string" minOccurs="0"/>
+			<xs:element name="Notes" type="xs:string" minOccurs="0"/>
+			<xs:element name="Debit" type="xs:float"/>
+			<xs:element name="Credit" type="xs:float"/>
+			<xs:element name="Vatrate" type="xs:int"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQPromotionsMaster">
+		<xs:sequence>
+			<xs:element name="Batch_Name" type="xs:string"/>
+			<xs:element name="Start_Date" type="xs:dateTime"/>
+			<xs:element name="End_Date" type="xs:dateTime"/>
+			<xs:element name="Active" type="xs:boolean"/>
+			<xs:element name="Cash_Only" type="xs:boolean"/>
+			<xs:element name="Items" type="TIQPromotionsItemMaster"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQPromotionsItemMaster">
+		<xs:sequence>
+			<xs:element name="Code" type="xs:string"/>
+			<xs:element name="Quantity" type="xs:float"/>
+			<xs:element name="Price_Inclusive" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStoreDepartmentsMaster">
+		<xs:sequence>
+			<xs:element name="Department" type="xs:string"/>
+			<xs:element name="Description" type="xs:string"/>
+			<xs:element name="Created_Date" type="xs:dateTime"/>
+			<xs:element name="Modified_Date" type="xs:dateTime"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQDebtorStoreDepartmentsMaster">
+		<xs:complexContent>
+			<xs:extension base="TIQStoreDepartmentsMaster"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQCreditorStoreDepartmentsMaster">
+		<xs:complexContent>
+			<xs:extension base="TIQStoreDepartmentsMaster"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQStockContractPriceMaster">
+		<xs:sequence>
+			<xs:element name="Debtor_Group" type="xs:string"/>
+			<xs:element name="Contract_Type" type="TIQStockContractPriceTypes"/>
+			<xs:element name="Discount_Percentage" type="xs:float"/>
+			<xs:element name="Start_Date" type="xs:date"/>
+			<xs:element name="End_Date" type="xs:date"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQStockContractPriceTypes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Discount per Product per Debtor"/>
+			<xs:enumeration value="Discount per Department per Debtor"/>
+			<xs:enumeration value="Discount per Group per Product"/>
+			<xs:enumeration value="Discount per Group per Department"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQStockContractPriceMasterProduct">
+		<xs:complexContent>
+			<xs:extension base="TIQStockContractPriceMaster">
+				<xs:sequence>
+					<xs:element name="Product" type="xs:string"/>
+					<xs:element name="Price_Exclusive" type="xs:float"/>
+					<xs:element name="Price_Inclusive" type="xs:float"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQStockContractPriceMasterDepartments">
+		<xs:complexContent>
+			<xs:extension base="TIQStockContractPriceMaster">
+				<xs:sequence>
+					<xs:element name="Major_Department" type="xs:string"/>
+					<xs:element name="Minor_Department" type="xs:string"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQStockContractPriceItemized">
+		<xs:sequence>
+			<xs:element name="Contract_Type" type="TIQStockContractPriceTypes"/>
+			<xs:element name="Debtor_Account" type="xs:string"/>
+			<xs:element name="Product" type="xs:string"/>
+			<xs:element name="Price_Exclusive" type="xs:float"/>
+			<xs:element name="Price_Inclusive" type="xs:float"/>
+			<xs:element name="Start_Date" type="xs:string"/>
+			<xs:element name="End_Date" type="xs:string"/>
+			<xs:element name="Created" type="xs:string"/>
+			<xs:element name="Modified" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQRepresentativesMaster">
+		<xs:sequence>
+			<xs:element name="Rep_Number" type="xs:integer"/>
+			<xs:element name="Rep_Name" type="xs:string"/>
+			<xs:element name="Comm_Type" type="TIQRepCommissionTypes"/>
+			<xs:element name="Target_Value_1" type="xs:float"/>
+			<xs:element name="Target_Value_2" type="xs:float"/>
+			<xs:element name="Target_Value_3" type="xs:float"/>
+			<xs:element name="Target_Value_4" type="xs:float"/>
+			<xs:element name="Target_Value_5" type="xs:float"/>
+			<xs:element name="Commission_Value_1" type="xs:float"/>
+			<xs:element name="Commission_Value_2" type="xs:float"/>
+			<xs:element name="Commission_Value_3" type="xs:float"/>
+			<xs:element name="Commission_Value_4" type="xs:float"/>
+			<xs:element name="Commission_Value_5" type="xs:float"/>
+			<xs:element name="Email" type="xs:string"/>
+			<xs:element name="Email_Status" type="xs:integer"/>
+			<xs:element name="Cellphone" type="xs:string"/>
+			<xs:element name="On_Hold" type="xs:integer"/>
+			<xs:element name="Is_Sales_Manager" type="xs:boolean"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQRepAssignedMaster"/>
+	<xs:complexType name="TIQRepAreaSalesManager">
+		<xs:complexContent>
+			<xs:extension base="TIQRepresentativesMaster">
+				<xs:sequence>
+					<xs:element name="Assigned_Reps" type="TIQRepAssignedReps"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQRepAssignedReps">
+		<xs:sequence>
+			<xs:element name="Rep" type="xs:integer" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQRepSalesRepresentatives">
+		<xs:complexContent>
+			<xs:extension base="TIQRepresentativesMaster">
+				<xs:sequence>
+					<xs:element name="Assigned_To_Area_Manager" type="TIQRepAssignedTo"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQRepAssignedTo">
+		<xs:sequence>
+			<xs:element name="Rep" type="xs:integer"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="TIQRepCommissionTypes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Sales"/>
+			<xs:enumeration value="Profit"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TIQStockPriceListMaster">
+		<xs:sequence>
+			<xs:element name="Price_List_Number" type="xs:integer"/>
+			<xs:element name="Description" type="xs:string"/>
+			<xs:element name="Is_Inclusive" type="xs:boolean"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockPriceListDebtor">
+		<xs:sequence>
+			<xs:element name="Price_List" type="TIQStockPriceListMaster"/>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" type="TIQStockPriceListItemsDebtor" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockPriceListCreditor">
+		<xs:sequence>
+			<xs:element name="Price_List" type="TIQStockPriceListMaster"/>
+			<xs:element name="Items">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Item" type="TIQStockPriceListItemsCreditor" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockPriceListItemsMaster">
+		<xs:sequence>
+			<xs:element name="Stock_Code" type="xs:string"/>
+			<xs:element name="Prices">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Price" type="TIQStockPriceListItemsPrice" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TIQStockPriceListItemsDebtor">
+		<xs:complexContent>
+			<xs:extension base="TIQStockPriceListItemsMaster">
+				<xs:sequence>
+					<xs:element name="Price_Type" type="xs:integer"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQStockPriceListItemsCreditor">
+		<xs:complexContent>
+			<xs:extension base="TIQStockPriceListItemsMaster"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="TIQStockPriceListItemsPrice">
+		<xs:sequence>
+			<xs:element name="Start_Date" type="xs:date"/>
+			<xs:element name="End_Date" type="xs:date"/>
+			<xs:element name="Amount" type="xs:float"/>
+			<xs:element name="Discount" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>
